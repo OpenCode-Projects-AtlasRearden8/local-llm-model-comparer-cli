@@ -1,0 +1,6 @@
+Problem: Dylan Asdale (nurse-turned-AI-author) needs to choose the best local GGUF model for his readers' diverse hardware (old laptops to new Macs) but existing tools only show synthetic benchmarks, not real perplexity/speed/quality on his actual prompts like "explain transformers like I'm 5" or "write a KDP book description".
+Who: Beginner AI enthusiasts and self-published authors (like Dylan's readers) who run local LLMs on consumer hardware and need plain-English model picks, not numbers.
+Today: They guess from Reddit threads or run one model at a time with `ollama run`, wasting hours; LM Studio has no batch comparison; llama.cpp's `perplexity` tool needs CLI expertise and doesn't test custom prompts.
+Alternatives: (1) LM Studio – GUI only, no side-by-side perplexity/speed on custom prompts, no JSON output for scripts. (2) llama.cpp built-in tools – require compiling, no OpenAI-compatible endpoint support, no plain-English recommendations.
+Why this wins: One Python CLI (`llm-compare`) that takes a list of GGUF models, an OpenAI-compatible endpoint (default Ollama), and user prompts; runs perplexity + timed generation + quality heuristics on each; prints a friendly verdict ("Use Model X for speed, Model Y for quality") and machine-readable JSON for CI.
+VERDICT: BUILD
